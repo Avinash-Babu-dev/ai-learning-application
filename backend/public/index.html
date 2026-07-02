@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎓 AI Learn - Study Smarter with AI</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #1a202c;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navigation */
+    nav {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    nav .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #667eea;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #4a5568;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #667eea;
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s;
+      cursor: pointer;
+      border: none;
+      font-size: 1rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: #667eea;
+      border: 2px solid #667eea;
+    }
+
+    .btn-secondary:hover {
+      background: #667eea;
+      color: white;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 6rem 0;
+      text-align: center;
+      color: white;
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      margin-bottom: 2rem;
+      opacity: 0.95;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 2rem;
+    }
+
+    /* Stats */
+    .stats {
+      background: white;
+      padding: 3rem 0;
+      margin-top: -3rem;
+      border-radius: 20px 20px 0 0;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      text-align: center;
+    }
+
+    .stat-item h3 {
+      font-size: 3rem;
+      color: #667eea;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-item p {
+      color: #718096;
+    }
+
+    /* Features */
+    .features {
+      background: white;
+      padding: 5rem 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .section-header h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-header p {
+      color: #718096;
+      font-size: 1.1rem;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .feature-card {
+      background: #f7fafc;
+      padding: 2rem;
+      border-radius: 15px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .feature-card h3 {
+      font-size: 1.5rem;
+      margin: 1rem 0;
+    }
+
+    .feature-card p {
+      color: #718096;
+    }
+
+    /* CTA Section */
+    .cta {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 5rem 0;
+      text-align: center;
+    }
+
+    .cta h2 {
+      font-size: 2.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .cta ul {
+      list-style: none;
+      margin: 2rem 0;
+      font-size: 1.1rem;
+    }
+
+    .cta ul li {
+      margin: 0.5rem 0;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 3rem;
+      border-radius: 20px;
+      max-width: 450px;
+      width: 90%;
+      position: relative;
+    }
+
+    .modal-tabs {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    .modal-tab {
+      padding: 0.75rem 1.5rem;
+      background: none;
+      border: none;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #718096;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: all 0.3s;
+    }
+
+    .modal-tab.active {
+      color: #667eea;
+      border-bottom-color: #667eea;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: #4a5568;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 0.75rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 1rem;
+      transition: border-color 0.3s;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+
+    .form-content {
+      display: none;
+    }
+
+    .form-content.active {
+      display: block;
+    }
+
+    .toast {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #48bb78;
+      color: white;
+      padding: 1rem 1.5rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      display: none;
+      z-index: 2000;
+    }
+
+    .toast.show {
+      display: block;
+      animation: slideIn 0.3s ease-out;
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateX(400px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    footer {
+      background: #1a202c;
+      color: white;
+      padding: 2rem 0;
+      text-align: center;
+    }
+
+    .error-message {
+      color: #e53e3e;
+      font-size: 0.875rem;
+      margin-top: 0.5rem;
+      display: none;
+    }
+
+    .error-message.show {
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navigation -->
+  <nav>
+    <div class="container">
+      <div class="logo">🎓 AI Learn</div>
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how-it-works">How it works</a></li>
+        <li><a href="#cta">Get Started</a></li>
+      </ul>
+      <div class="nav-buttons">
+        <button class="btn btn-secondary" onclick="openAuthModal('signin')">Sign in</button>
+        <button class="btn btn-primary" onclick="openAuthModal('signup')">Start Free</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1>Study smarter,<br>not harder</h1>
+      <p>Upload any PDF and let AI transform it into flashcards, quizzes, and personalized study plans. Learn 3x faster
+        with your intelligent study companion.</p>
+      <div class="hero-buttons">
+        <button class="btn btn-primary" onclick="openAuthModal('signup')">🚀 Start Learning Free</button>
+        <button class="btn btn-secondary" onclick="scrollToSection('how-it-works')">✦ See how it works</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <h3>5000+</h3>
+          <p>Students learning</p>
+        </div>
+        <div class="stat-item">
+          <h3>50k+</h3>
+          <p>Flashcards created</p>
+        </div>
+        <div class="stat-item">
+          <h3>98%</h3>
+          <p>Satisfaction rate</p>
+        </div>
+        <div class="stat-item">
+          <h3>3x</h3>
+          <p>Faster learning</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="features">
+    <div class="container">
+      <div class="section-header">
+        <h2>Everything you need</h2>
+        <p>Features built for serious students</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div style="font-size: 3rem;">📄</div>
+          <h3>Smart PDF Processing</h3>
+          <p>Upload any PDF and watch AI extract key concepts, definitions, and topics automatically.</p>
+        </div>
+        <div class="feature-card">
+          <div style="font-size: 3rem;">🃏</div>
+          <h3>AI Flashcards</h3>
+          <p>Automatically generated flashcards from your content with spaced repetition algorithm.</p>
+        </div>
+        <div class="feature-card">
+          <div style="font-size: 3rem;">🎯</div>
+          <h3>Adaptive Quizzes</h3>
+          <p>Test your knowledge with AI-generated quizzes that adapt to your weak spots.</p>
+        </div>
+        <div class="feature-card">
+          <div style="font-size: 3rem;">📅</div>
+          <h3>Study Plans</h3>
+          <p>Personalized study schedules built around your exam dates.</p>
+        </div>
+        <div class="feature-card">
+          <div style="font-size: 3rem;">💬</div>
+          <h3>AI Chat Assistant</h3>
+          <p>Ask questions about your documents and get instant answers 24/7.</p>
+        </div>
+        <div class="feature-card">
+          <div style="font-size: 3rem;">🔥</div>
+          <h3>Streak Tracking</h3>
+          <p>Stay motivated with daily streaks, XP points, and achievements.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it Works -->
+  <section id="how-it-works" class="features" style="background: #f7fafc;">
+    <div class="container">
+      <div class="section-header">
+        <h2>Simple & powerful</h2>
+        <p>Up and running in 3 steps</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <h3>1. Create Account</h3>
+          <p>Sign up free in seconds. No credit card required.</p>
+        </div>
+        <div class="feature-card">
+          <h3>2. Upload Your PDF</h3>
+          <p>Drop in any textbook, notes, or study material.</p>
+        </div>
+        <div class="feature-card">
+          <h3>3. Start Learning</h3>
+          <p>AI generates flashcards, quizzes, and study plans instantly.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="cta" class="cta">
+    <div class="container">
+      <h2>🐼 Your study companion awaits</h2>
+      <p>Join thousands of students already learning smarter with AI.</p>
+      <ul>
+        <li>✓ Upload PDFs, get instant flashcards</li>
+        <li>✓ AI-generated quizzes & study plans</li>
+        <li>✓ Chat with your documents anytime</li>
+        <li>✓ Track streaks & progress</li>
+        <li>✓ 100% free to start</li>
+      </ul>
+      <button class="btn btn-primary" onclick="openAuthModal('signup')" style="margin-top: 2rem;">Start Learning
+        Free</button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>© 2025 AI Learn. Study smarter with AI.</p>
+      <p>Built for students, by students 🐼</p>
+    </div>
+  </footer>
+
+  <!-- Auth Modal -->
+  <div id="authModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-tabs">
+        <button class="modal-tab active" onclick="switchTab('signin')">Sign In</button>
+        <button class="modal-tab" onclick="switchTab('signup')">Create Account</button>
+      </div>
+
+      <!-- Sign In Form -->
+      <div id="signinForm" class="form-content active">
+        <h2 style="margin-bottom: 1rem;">Welcome back 👋</h2>
+        <p style="color: #718096; margin-bottom: 2rem;">Sign in to continue your learning journey</p>
+
+        <form onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label>EMAIL ADDRESS</label>
+            <input type="email" id="loginEmail" required placeholder="your@email.com">
+          </div>
+          <div class="form-group">
+            <label>PASSWORD</label>
+            <input type="password" id="loginPassword" required placeholder="••••••••">
+          </div>
+          <div id="loginError" class="error-message"></div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Sign in →</button>
+        </form>
+
+        <p style="text-align: center; margin-top: 1.5rem; color: #718096;">
+          Don't have an account? <a href="#" onclick="switchTab('signup'); return false;"
+            style="color: #667eea; text-decoration: none; font-weight: 600;">Create one →</a>
+        </p>
+      </div>
+
+      <!-- Sign Up Form -->
+      <div id="signupForm" class="form-content">
+        <h2 style="margin-bottom: 1rem;">Join AI Learn ✦</h2>
+        <p style="color: #718096; margin-bottom: 2rem;">Create your free account and start studying smarter</p>
+
+        <form onsubmit="handleSignup(event)">
+          <div class="form-group">
+            <label>FULL NAME</label>
+            <input type="text" id="signupName" required placeholder="John Doe">
+          </div>
+          <div class="form-group">
+            <label>EMAIL ADDRESS</label>
+            <input type="email" id="signupEmail" required placeholder="your@email.com">
+          </div>
+          <div class="form-group">
+            <label>PASSWORD</label>
+            <input type="password" id="signupPassword" required placeholder="••••••••" minlength="6">
+          </div>
+          <div id="signupError" class="error-message"></div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Create account ✦</button>
+        </form>
+
+        <p style="text-align: center; margin-top: 1.5rem; color: #718096;">
+          Already have an account? <a href="#" onclick="switchTab('signin'); return false;"
+            style="color: #667eea; text-decoration: none; font-weight: 600;">Sign in →</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast">✅ Success!</div>
+
+  <script>
+    // API runs on port 8000, React app runs on port 5173
+    const API_URL = 'http://localhost:8000';
+    const REACT_APP_URL = 'http://localhost:5173';
+
+    function openAuthModal(tab) {
+      document.getElementById('authModal').classList.add('active');
+      switchTab(tab);
+    }
+
+    function closeAuthModal() {
+      document.getElementById('authModal').classList.remove('active');
+    }
+
+    function switchTab(tab) {
+      // Update tabs
+      document.querySelectorAll('.modal-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.form-content').forEach(f => f.classList.remove('active'));
+
+      if (tab === 'signin') {
+        document.querySelectorAll('.modal-tab')[0].classList.add('active');
+        document.getElementById('signinForm').classList.add('active');
+      } else {
+        document.querySelectorAll('.modal-tab')[1].classList.add('active');
+        document.getElementById('signupForm').classList.add('active');
+      }
+
+      // Clear errors
+      document.getElementById('loginError').classList.remove('show');
+      document.getElementById('signupError').classList.remove('show');
+    }
+
+    function scrollToSection(id) {
+      document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    function showError(elementId, message) {
+      const errorEl = document.getElementById(elementId);
+      errorEl.textContent = message;
+      errorEl.classList.add('show');
+    }
+
+    async function handleLogin(event) {
+      event.preventDefault();
+
+      const email = document.getElementById('loginEmail').value;
+      const password = document.getElementById('loginPassword').value;
+
+      try {
+        const response = await fetch(`${API_URL}/api/auth/login`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ email, password })
+        });
+
+        const data = await response.json();
+
+        if (response.ok && data.success) {
+          // Store token
+          localStorage.setItem('token', data.token);
+          localStorage.setItem('user', JSON.stringify(data.user));
+
+          showToast('✅ Login successful!');
+
+          // Redirect to React dashboard
+          setTimeout(() => {
+            window.location.href = `${REACT_APP_URL}/dashboard`;
+          }, 1000);
+        } else {
+          showError('loginError', data.error || 'Login failed. Please try again.');
+        }
+      } catch (error) {
+        console.error('Login error:', error);
+        showError('loginError', 'Network error. Please try again.');
+      }
+    }
+
+    async function handleSignup(event) {
+      event.preventDefault();
+
+      const username = document.getElementById('signupName').value;
+      const email = document.getElementById('signupEmail').value;
+      const password = document.getElementById('signupPassword').value;
+
+      try {
+        const response = await fetch(`${API_URL}/api/auth/register`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ username, email, password })
+        });
+
+        const data = await response.json();
+
+        if (response.ok && data.success) {
+          // Store token
+          localStorage.setItem('token', data.data.token);
+          localStorage.setItem('user', JSON.stringify(data.data.user));
+
+          showToast('✅ Account created successfully!');
+
+          // Redirect to React dashboard
+          setTimeout(() => {
+            window.location.href = `${REACT_APP_URL}/dashboard`;
+          }, 1000);
+        } else {
+          showError('signupError', data.error || 'Signup failed. Please try again.');
+        }
+      } catch (error) {
+        console.error('Signup error:', error);
+        showError('signupError', 'Network error. Please try again.');
+      }
+    }
+
+    // Close modal when clicking outside
+    document.getElementById('authModal').addEventListener('click', function (e) {
+      if (e.target === this) {
+        closeAuthModal();
+      }
+    });
+
+    // Check if user is already logged in
+    if (localStorage.getItem('token')) {
+      window.location.href = `${REACT_APP_URL}/dashboard`;
+    }
+  </script>
+</body>
+
+</html>
